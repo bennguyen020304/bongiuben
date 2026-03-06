@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Question For You</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* layout */
+
+.layout{
+display:flex;
+align-items:center;
+gap:40px;
+}
+
+/* center question */
+
+.container{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+z-index:2;
+}
+
+/* side photos */
+
+.side{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+/* framed photos */
+
+.side img{
+width:120px;
+padding:6px;
+background:white;
+border:3px solid #ff6b81;
+border-radius:12px;
+box-shadow:0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* yes photo frame */
+
+.yes-photo{
+width:220px;
+padding:8px;
+background:white;
+border:4px solid #ff6b81;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+margin-top:20px;
+}
+
+/* buttons */
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.yes{
+background:#4CAF50;
+color:white;
+}
+
+.no{
+background:#ff4d4d;
+color:white;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+color:pink;
+font-size:24px;
+animation:floatUp 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* confetti */
+
+#confetti{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="layout">
+
+<div class="side">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+<div class="container">
+
+<h1>Will Bống be Ben béo's girlfriend? 💖</h1>
+
+<button class="yes" onclick="sayYes()">Yes</button> <button class="no" onclick="sayNo()">No</button>
+
+<p id="message"></p>
+
+</div>
+
+<div class="side">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+
+</div>
+
+<script>
+
+/* floating hearts */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+
+}
+
+setInterval(createHeart,500);
+
+
+/* looping responses */
+
+let attempts=0;
+
+const responses=[
+"Are you sure? 🥺",
+"Think again...",
+"Really really sure?",
+"Last chance..."
+];
+
+function sayNo(){
+
+const response=responses[attempts % responses.length];
+
+document.getElementById("message").innerText=response;
+
+attempts++;
+
+}
+
+
+/* YES page */
+
+function sayYes(){
+
+document.body.innerHTML=`
+
+<div style="text-align:center;padding-top:80px;">
+
+<h1 style="font-size:50px;">🎉 Congratulations! 🎉</h1>
+
+<h2>Bống is now Ben béo's girlfriend 💕</h2>
+
+<img src="yesphoto.jpg" class="yes-photo">
+
+<canvas id="confetti"></canvas>
+
+</div>
+
+`;
+
+startConfetti();
+
+startHearts();
+
+}
+
+
+/* confetti animation */
+
+function startConfetti(){
+
+const canvas=document.getElementById("confetti");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+for(let i=0;i<150;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*8+4,
+speed:Math.random()*3+2
+
+});
+
+}
+
+function update(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+p.y+=p.speed;
+
+if(p.y>canvas.height) p.y=0;
+
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+
+ctx.fillRect(p.x,p.y,p.size,p.size);
+
+});
+
+requestAnimationFrame(update);
+
+}
+
+update();
+
+}
+
+
+/* hearts for yes page */
+
+function startHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
